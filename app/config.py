@@ -43,31 +43,6 @@ class Settings(BaseSettings):
     db_path: str = Field(default="data/radar.db", alias="DB_PATH")
     sources_file: str = Field(default="sources.txt", alias="SOURCES_FILE")
 
-    # Reddit Promoter Agent (optional admin feature)
-    reddit_client_id: str = Field(default="", alias="REDDIT_CLIENT_ID")
-    reddit_client_secret: str = Field(default="", alias="REDDIT_CLIENT_SECRET")
-    reddit_username: str = Field(default="", alias="REDDIT_USERNAME")
-    reddit_password: str = Field(default="", alias="REDDIT_PASSWORD")
-    reddit_user_agent: str = Field(
-        default="python:tg-freelance-radar-assistant:1.0", alias="REDDIT_USER_AGENT"
-    )
-    reddit_subreddits_file: str = Field(
-        default="reddit_subreddits.txt", alias="REDDIT_SUBREDDITS_FILE"
-    )
-    reddit_product_brief: str = Field(
-        default=(
-            "A Telegram bot with an AI spam filter that monitors freelance job chats 24/7 "
-            "and alerts freelancers about real client requests instead of self-promo noise."
-        ),
-        alias="REDDIT_PRODUCT_BRIEF",
-    )
-    reddit_scan_interval_minutes: int = Field(
-        default=0, alias="REDDIT_SCAN_INTERVAL_MINUTES"
-    )
-    reddit_max_publishes_per_day: int = Field(
-        default=3, alias="REDDIT_MAX_PUBLISHES_PER_DAY"
-    )
-
     @property
     def admin_ids(self) -> set[int]:
         ids: set[int] = set()
@@ -80,29 +55,6 @@ class Settings(BaseSettings):
     @property
     def collector_enabled(self) -> bool:
         return bool(self.tg_api_id and self.tg_api_hash.strip())
-
-    @property
-    def reddit_publish_enabled(self) -> bool:
-        return bool(
-            self.reddit_client_id.strip()
-            and self.reddit_client_secret.strip()
-            and self.reddit_username.strip()
-            and self.reddit_password.strip()
-        )
-
-    def load_reddit_subreddits(self) -> list[str]:
-        path = Path(self.reddit_subreddits_file)
-        if not path.exists():
-            return []
-        subs: list[str] = []
-        for raw_line in path.read_text(encoding="utf-8").splitlines():
-            line = raw_line.strip()
-            if not line or line.startswith("#"):
-                continue
-            cleaned = line.removeprefix("r/").removeprefix("/r/").strip("/")
-            if cleaned:
-                subs.append(cleaned)
-        return subs
 
     def load_sources(self) -> list[str | int]:
         path = Path(self.sources_file)
