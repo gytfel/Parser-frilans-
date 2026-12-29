@@ -1,0 +1,10 @@
+services:
+  freelance-radar-bot:
+    build: .
+    container_name: freelance-radar-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./sources.txt:/app/sources.txt:ro

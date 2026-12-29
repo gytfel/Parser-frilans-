@@ -17,6 +17,10 @@ async def main() -> None:
         print("Сначала заполните TG_API_ID и TG_API_HASH в файле .env (получить на https://my.telegram.org).")
         sys.exit(1)
 
+    session_path = Path(settings.tg_session_name)
+    if session_path.parent and str(session_path.parent) != ".":
+        session_path.parent.mkdir(parents=True, exist_ok=True)
+
     client = TelegramClient(
         settings.tg_session_name,
         settings.tg_api_id,

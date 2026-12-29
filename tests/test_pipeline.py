@@ -161,3 +161,20 @@ async def test_full_pipeline_pro_vs_free_delay_and_stopwords() -> None:
     finally:
         await classifier.close()
         await db.close()
+
+
+def test_setup_env_helpers(tmp_path) -> None:
+    from scripts.setup_env import apply_env_updates, is_env_configured
+
+    env_file = tmp_path / ".env"
+    assert is_env_configured(env_file) is False
+
+    template = "# comment\nBOT_TOKEN=123:REPLACE_WITH_YOUR_BOT_TOKEN\nADMIN_IDS=123456789\n"
+    env_file.write_text(template, encoding="utf-8")
+    assert is_env_configured(env_file) is False
+
+    updated = apply_env_updates(template, {"BOT_TOKEN": "999:REAL_TOKEN", "ADMIN_IDS": "777"})
+    env_file.write_text(updated, encoding="utf-8")
+    assert is_env_configured(env_file) is True
+    assert "# comment" in updated
+    assert "ADMIN_IDS=777" in updated

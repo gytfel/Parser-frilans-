@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     # Telethon userbot
     tg_api_id: int | None = Field(default=None, alias="TG_API_ID")
     tg_api_hash: str = Field(default="", alias="TG_API_HASH")
-    tg_session_name: str = Field(default="collector_session", alias="TG_SESSION_NAME")
+    tg_session_name: str = Field(default="data/collector_session", alias="TG_SESSION_NAME")
 
     # LLM
     llm_provider: str = Field(default="heuristic", alias="LLM_PROVIDER")

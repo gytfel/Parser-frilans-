@@ -1,0 +1,15 @@
+[Unit]
+Description=Telegram Freelance Radar Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/Parser-frilans-
+ExecStart=/opt/Parser-frilans-/.venv/bin/python /opt/Parser-frilans-/main.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
